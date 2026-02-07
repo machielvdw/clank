@@ -1,39 +1,65 @@
 ---
 name: note
-description: Save or search quick notes and code snippets. Use when the user wants to jot down a thought, save a snippet, or search their notes.
+description: Save or search quick notes and code snippets. Use when the user wants to jot down a thought, save a snippet, or look up something they noted earlier.
 user-invocable: true
 allowed-tools: Bash(bash *), Read, Write, Grep
-argument-hint: "<note text> — or 'list', 'search <query>', 'clear'"
+argument-hint: "e.g., 'API rate limits at 100/min', 'show my notes', 'search auth'"
 ---
 
 # Note
 
-Quick persistent notes and snippets stored as a simple JSONL file.
+Quick persistent notes stored as a simple JSONL file.
+
+Current time: !`date '+%Y-%m-%d %H:%M:%S'`
+
+## Understanding the User
+
+| User says | Intent |
+|---|---|
+| `API rate limits at 100/min` | save a note |
+| `remember that the deploy key is in 1password` | save a note |
+| `jot down: need to refactor auth module` | save a note |
+| `show my notes` / `list` / `what did I write down` | list notes |
+| `search auth` / `find that note about rate limits` | search notes |
+| `clear` / `delete all notes` | clear (ask confirmation first) |
+| `delete the note about auth` | delete a specific note |
+
+If it's not clearly a list/search/clear command, treat it as a new note to save.
 
 ## Storage
 
-Notes are stored in: `${CLAUDE_PLUGIN_ROOT}/data/notes.jsonl`
+Notes file: `${CLAUDE_PLUGIN_ROOT}/data/notes.jsonl`
 
-Each line is a JSON object:
+Each line:
 ```json
-{"timestamp": "2025-01-15 14:30:00", "epoch": 1705312200, "note": "the API rate limits at 100/min", "tags": []}
+{"timestamp":"2025-01-15 14:30:00","epoch":1705312200,"note":"the API rate limits at 100/min","tags":["api"]}
 ```
 
-## Commands
+## Saving a Note
 
-**Add a note:**
+Extract any `#hashtags` from the text as tags. Remove filler words like "remember that", "jot down", "note that" from the actual note content.
+
 ```bash
-echo "{\"timestamp\": \"$(date '+%Y-%m-%d %H:%M:%S')\", \"epoch\": $(date +%s), \"note\": \"$NOTE_TEXT\", \"tags\": []}" >> ${CLAUDE_PLUGIN_ROOT}/data/notes.jsonl
+mkdir -p "${CLAUDE_PLUGIN_ROOT}/data"
+echo '{"timestamp":"TIMESTAMP","epoch":EPOCH,"note":"CLEANED_NOTE","tags":["TAG1"]}' >> "${CLAUDE_PLUGIN_ROOT}/data/notes.jsonl"
 ```
 
-**List all notes:** Read the JSONL file and format nicely.
+Escape quotes in the note text for valid JSON.
 
-**Search notes:** Grep through the file for matching text.
+## Listing Notes
 
-**Clear notes:** Truncate the file (ask for confirmation first).
+Read the JSONL file and format as a clean numbered list:
+```
+1. [2025-01-15 14:30] API rate limits at 100/min  #api
+2. [2025-01-15 15:00] deploy key is in 1password
+```
+
+## Searching Notes
+
+Grep the JSONL file for matching text and format results the same way.
 
 ## Behavior
-- When adding, confirm the note was saved with timestamp
-- When listing, format as a readable numbered list with timestamps
-- When searching, show matching notes highlighted
-- Support tags with `#tag` syntax in the note text
+- When saving, confirm briefly: "Noted." or "Got it, saved."
+- When listing, show most recent first
+- When searching, show only matches
+- Strip filler phrases — if the user says "remember that X", save just "X"

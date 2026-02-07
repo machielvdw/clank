@@ -57,7 +57,6 @@ claude --plugin-dir ./clank
 |---|---|---|
 | **Remind** | `/clank:remind 15m check build` | Set timed reminders with native notifications, sound, and text-to-speech |
 | **Pomodoro** | `/clank:pomodoro 25 5` | Work/break focus cycles with dialog prompts |
-| **Say** | `/clank:say build complete` | Speak text aloud using macOS text-to-speech |
 | **Note** | `/clank:note API rate limits at 100/min` | Save quick persistent notes and snippets |
 | **Bookmark** | `/clank:bookmark debugging auth bug` | Save session context (branch, files, description) to resume later |
 | **Track** | `/clank:track start auth feature` | Start/stop time tracking per task |
