@@ -14,7 +14,7 @@
       "source": ".",
       "description": "Reminders, pomodoro timers, notes, bookmarks, time tracking, standup generator, and session stats — powered by macOS native notifications and sounds.",
       "version": "0.1.0",
-      "license": "MIT",
+      "license": "WTFPL",
       "keywords": ["reminders", "notifications", "productivity", "pomodoro", "time-tracking", "notes"],
       "category": "productivity",
       "author": {
