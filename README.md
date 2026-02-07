@@ -6,7 +6,37 @@ Named after the smart, reliable little robot from Ratchet & Clank who handles al
 
 ## Installation
 
+### From the marketplace (recommended)
+
+Add the marketplace and install:
+
 ```bash
+/plugin marketplace add machiel/clank
+/plugin install clank@clank
+```
+
+Or use the interactive plugin browser:
+
+```bash
+/plugin
+```
+
+Then navigate to **Discover** to find and install Clank.
+
+### Choose an install scope
+
+| Scope | Who gets it | Command |
+|---|---|---|
+| **User** (default) | You, across all projects | `/plugin install clank@clank` |
+| **Project** | Everyone on this repo | `claude plugin install clank@clank --scope project` |
+| **Local** | Just you, just this project | `claude plugin install clank@clank --scope local` |
+
+### From source (development)
+
+Clone the repo and load it directly:
+
+```bash
+git clone https://github.com/machiel/clank.git
 claude --plugin-dir ./clank
 ```
 

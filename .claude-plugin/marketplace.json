@@ -1,0 +1,21 @@
+{
+  "name": "clank",
+  "owner": {
+    "name": "Machiel"
+  },
+  "metadata": {
+    "description": "Your coding sidekick — reminders, timers, notes, time tracking, and more.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "clank",
+      "source": ".",
+      "description": "Reminders, pomodoro timers, notes, bookmarks, time tracking, standup generator, and session stats — powered by macOS native notifications and sounds.",
+      "version": "0.1.0",
+      "license": "MIT",
+      "keywords": ["reminders", "notifications", "productivity", "pomodoro", "time-tracking", "notes"],
+      "category": "productivity"
+    }
+  ]
+}
