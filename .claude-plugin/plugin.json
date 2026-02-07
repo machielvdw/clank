@@ -1,0 +1,13 @@
+{
+  "name": "clank",
+  "description": "Your coding sidekick — reminders, timers, notes, time tracking, and more, powered by macOS native notifications and sounds.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Machiel"
+  },
+  "license": "MIT",
+  "keywords": ["reminders", "notifications", "productivity", "pomodoro", "time-tracking", "notes"],
+  "skills": ["./skills/"],
+  "commands": ["./commands/"],
+  "hooks": "./hooks/hooks.json"
+}
