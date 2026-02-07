@@ -1,8 +1,19 @@
+```
+     _____ _             _
+    / ____| |           | |
+   | |    | | __ _ _ __ | | __
+   | |    | |/ _` | '_ \| |/ /
+   | |____| | (_| | | | |   <
+    \_____|_|\__,_|_| |_|_|\_\
+
+    The little robot in your terminal.
+```
+
 # Clank
 
-Your coding sidekick — a Claude Code plugin for reminders, timers, notes, time tracking, and more, powered by macOS native notifications and sounds.
+A Claude Code plugin for reminders, timers, notes, time tracking, and more — powered by macOS native notifications and sounds.
 
-Named after the smart, reliable little robot from Ratchet & Clank who handles all the technical stuff while you do the heavy lifting.
+Named after the small but mighty robot from Ratchet & Clank who handles all the technical stuff while you do the heavy lifting.
 
 ## Installation
 
