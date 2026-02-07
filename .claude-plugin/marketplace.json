@@ -1,7 +1,8 @@
 {
   "name": "clank",
   "owner": {
-    "name": "Machiel"
+    "name": "Machiel",
+    "github": "machielvdw"
   },
   "metadata": {
     "description": "Your coding sidekick — reminders, timers, notes, time tracking, and more.",
@@ -15,7 +16,13 @@
       "version": "0.1.0",
       "license": "MIT",
       "keywords": ["reminders", "notifications", "productivity", "pomodoro", "time-tracking", "notes"],
-      "category": "productivity"
+      "category": "productivity",
+      "author": {
+        "name": "Machiel",
+        "github": "machielvdw"
+      },
+      "repository": "https://github.com/machielvdw/clank",
+      "homepage": "https://github.com/machielvdw/clank"
     }
   ]
 }

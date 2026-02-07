@@ -11,7 +11,7 @@ Named after the smart, reliable little robot from Ratchet & Clank who handles al
 Add the marketplace and install:
 
 ```bash
-/plugin marketplace add machiel/clank
+/plugin marketplace add machielvdw/clank
 /plugin install clank@clank
 ```
 
@@ -36,7 +36,7 @@ Then navigate to **Discover** to find and install Clank.
 Clone the repo and load it directly:
 
 ```bash
-git clone https://github.com/machiel/clank.git
+git clone https://github.com/machielvdw/clank.git
 claude --plugin-dir ./clank
 ```
 
