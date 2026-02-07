@@ -8,7 +8,7 @@
   },
   "repository": "https://github.com/machielvdw/clank",
   "homepage": "https://github.com/machielvdw/clank",
-  "license": "MIT",
+  "license": "WTFPL",
   "keywords": ["reminders", "notifications", "productivity", "pomodoro", "time-tracking", "notes"],
   "skills": ["./skills/"],
   "commands": ["./commands/"],
